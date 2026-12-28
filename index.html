@@ -2,100 +2,214 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="VARA SDET" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VARA SDET 100+ PRO</title>
   <style>
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    body { margin: 0; background: #060913; color: #f8fafc; padding: 14px 12px 40px; }
-    .hero { background: #111827; border: 1px solid #fbbf24; border-radius: 16px; padding: 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
-    h1 { font-size: 18px; margin: 0; color: #38bdf8; }
-    .sub { font-size: 11px; color: #94a3b8; margin-top: 3px; }
-    .stat { background: #064e3b; color: #34d399; padding: 6px 10px; border-radius: 10px; font-weight: 800; font-size: 13px; }
-    .nav { display: flex; gap: 8px; margin-bottom: 10px; }
-    .nbtn { flex: 1; padding: 11px; background: #111827; border: 1px solid #334155; color: #94a3b8; border-radius: 10px; font-weight: 700; cursor: pointer; }
-    .nbtn.active { background: #1d4ed8; color: #fff; border-color: #38bdf8; }
-    .search { width: 100%; background: #0f172a; border: 1.5px solid #38bdf8; color: #fff; padding: 11px; border-radius: 10px; font-size: 14px; margin-bottom: 10px; }
-    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; }
-    .tab { background: #111827; border: 1px solid #334155; color: #94a3b8; padding: 7px 12px; border-radius: 18px; font-size: 12px; white-space: nowrap; cursor: pointer; }
-    .tab.active { background: #38bdf8; color: #060913; font-weight: 800; border: none; }
-    .card { background: #111827; border: 1px solid #1e293b; border-radius: 14px; padding: 12px; margin-bottom: 10px; }
-    .qrow { display: flex; justify-content: space-between; gap: 8px; cursor: pointer; }
-    .pill { font-size: 10px; background: #1e293b; color: #38bdf8; padding: 2px 7px; border-radius: 5px; font-weight: 700; display: inline-block; margin-bottom: 4px; }
-    .qtxt { font-weight: 700; font-size: 14px; line-height: 1.4; }
-    .ans { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid #1e293b; font-size: 13px; color: #cbd5e1; line-height: 1.55; white-space: pre-line; }
-    .ans.open { display: block; }
-    pre { background: #02040a; border: 1px solid #1e293b; padding: 10px; border-radius: 8px; overflow-x: auto; font-size: 12px; color: #38bdf8; margin-top: 8px; }
-    .mbtn { background: #1e293b; color: #94a3b8; border: none; padding: 6px 9px; border-radius: 7px; font-size: 11px; font-weight: 700; height: fit-content; }
-    .mbtn.done { background: #10b981; color: #022c22; }
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #2563eb;
+      --green: #16a34a;
+      --gold: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 14px; max-width: 1100px; margin: 0 auto; }
+    .header {
+      background: linear-gradient(135deg, #172554, #0f172a);
+      border: 1px solid #f59e0b66;
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .header h1 { font-size: 1.1rem; color: var(--gold); letter-spacing: 0.5px; }
+    .header p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .badge { background: #14532d; color: #4ade80; padding: 5px 12px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .tab-btn {
+      padding: 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-weight: 600; cursor: pointer; font-size: 0.92rem;
+    }
+    .tab-btn.active { background: var(--accent); border-color: #3b82f6; }
+    .search-box {
+      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #334155;
+      background: #0f172a; color: var(--text); font-size: 0.95rem; margin-bottom: 12px; outline: none;
+    }
+    .search-box:focus { border-color: #3b82f6; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .chip {
+      padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); color: var(--muted); font-size: 0.8rem; cursor: pointer; font-weight: 600;
+    }
+    .chip.active { background: var(--accent); color: #fff; border-color: #3b82f6; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px; margin-bottom: 10px; transition: border-color 0.2s;
+    }
+    .card.done { border-left: 4px solid var(--green); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; cursor: pointer; }
+    .cat-tag { font-size: 0.72rem; color: #60a5fa; font-weight: 700; text-transform: uppercase; margin-bottom: 4px; display: block; }
+    .q-title { font-size: 0.96rem; font-weight: 600; line-height: 1.4; }
+    .mark-btn {
+      background: #1e293b; color: var(--muted); border: 1px solid #334155;
+      padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; cursor: pointer; white-space: nowrap;
+    }
+    .card.done .mark-btn { background: #14532d; color: #4ade80; border-color: #16a34a; }
+    .ans-body { margin-top: 10px; padding-top: 10px; border-top: 1px solid #1e293b; color: #cbd5e1; font-size: 0.9rem; line-height: 1.55; display: none; }
+    .card.open .ans-body { display: block; }
+    pre {
+      background: #090d16; border: 1px solid #1e293b; padding: 10px; border-radius: 8px;
+      overflow-x: auto; color: #93c5fd; font-size: 0.82rem; margin-top: 8px; line-height: 1.45;
+    }
+    .empty { text-align: center; color: var(--muted); padding: 30px 10px; }
   </style>
 </head>
 <body>
-  <div class="hero">
-    <div><h1>⚡ VARA SDET 100+ PRO</h1><div class="sub">Real-Time Scenarios & Simple Java Coding</div></div>
-    <div class="stat" id="countBox">0/0</div>
-  </div>
-  <div class="nav">
-    <button class="nbtn active" id="btnQA" onclick="setMode('qa')">📚 Real-Time Q&A</button>
-    <button class="nbtn" id="btnCode" onclick="setMode('code')">💻 Simple Coding</button>
-  </div>
-  <input type="text" class="search" id="qSearch" placeholder="🔍 Search topic, exception, List, Map, SQL..." oninput="draw()" />
-  <div class="tabs" id="catBar"></div>
-  <div id="listBox"></div>
 
-  <script>window.QA_DATA = []; window.CODE_DATA = [];</script>
-  <script src="coding.js"></script>
+  <div class="header">
+    <div>
+      <h1>⚡ VARA SDET 100+ PRO</h1>
+      <p>Real-Time Interview Scenarios & Simple Java Coding</p>
+    </div>
+    <div class="badge" id="progressBadge">0/0</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tabQA" onclick="switchMode('qa')">📘 Real-Time Q&A</button>
+    <button class="tab-btn" id="tabCode" onclick="switchMode('code')">💻 Simple Coding</button>
+  </div>
+
+  <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search topic, exception, ThreadLocal, Playwright, SQL..." oninput="render()" />
+
+  <div class="chips" id="chipContainer"></div>
+  <div id="listContainer"></div>
+
+  <!-- Initialize global arrays before loading data files -->
+  <script>
+    window.QA_DATA = [];
+    window.CODE_DATA = [];
+  </script>
+
+  <!-- Load all question & coding files -->
+  <script src="qa_hybrid_framework.js"></script>
   <script src="qa_selenium.js"></script>
   <script src="qa_java_bdd.js"></script>
   <script src="qa_pw_api_sql.js"></script>
+  <script src="coding.js"></script>
+
   <script>
-    let mode = "qa", cat = "All", done = JSON.parse(localStorage.getItem("varaDone100") || "{}");
-    function setMode(m) {
-      mode = m; cat = "All";
-      document.getElementById("btnQA").classList.toggle("active", m === "qa");
-      document.getElementById("btnCode").classList.toggle("active", m === "code");
-      drawTabs(); draw();
-    }
-    function drawTabs() {
-      const bar = document.getElementById("catBar"); bar.innerHTML = "";
-      const cats = mode === "qa"
-        ? ["All", "Selenium", "Core Java", "TestNG", "Cucumber", "Playwright", "TypeScript", "API", "SQL"]
-        : ["All", "List & Set", "HashMap", "Loops & Strings"];
-      cats.forEach(c => {
-        const b = document.createElement("button");
-        b.className = "tab" + (c === cat ? " active" : ""); b.textContent = c;
-        b.onclick = () => { cat = c; drawTabs(); draw(); }; bar.appendChild(b);
-      });
-    }
-    function draw() {
-      const box = document.getElementById("listBox"), q = document.getElementById("qSearch").value.trim().toLowerCase();
-      const all = [...window.QA_DATA, ...window.CODE_DATA];
-      let dCount = 0; all.forEach(x => { if (done[x.q]) dCount++; });
-      document.getElementById("countBox").textContent = dCount + "/" + all.length;
+    let currentMode = 'qa';
+    let currentCat = 'All';
+    let completed = JSON.parse(localStorage.getItem('vara_sdet_done') || '{}');
 
-      const src = q ? all : (mode === "qa" ? window.QA_DATA : window.CODE_DATA);
-      box.innerHTML = "";
-      src.forEach(it => {
-        if (!q && cat !== "All" && it.cat !== cat) return;
-        if (q && !(it.q + it.a + it.cat + (it.code || "")).toLowerCase().includes(q)) return;
-        const card = document.createElement("div"); card.className = "card";
-        const row = document.createElement("div"); row.className = "qrow";
-        row.innerHTML = '<div><span class="pill">' + it.cat + '</span><div class="qtxt">' + it.q + '</div></div>';
-        const mb = document.createElement("button"); mb.className = "mbtn" + (done[it.q] ? " done" : "");
-        mb.textContent = done[it.q] ? "✓ Done" : "Mark";
-        mb.onclick = e => { e.stopPropagation(); done[it.q] = !done[it.q]; localStorage.setItem("varaDone100", JSON.stringify(done)); draw(); };
-        row.appendChild(mb);
+    const QA_CATS = ['All', 'Hybrid Framework', 'Selenium', 'Core Java', 'TestNG', 'Cucumber', 'Playwright', 'TypeScript', 'API', 'SQL', 'CI/CD & Git'];
+    const CODE_CATS = ['All', 'List & Set', 'HashMap', 'Loops & Strings'];
 
-        const ans = document.createElement("div"); ans.className = "ans" + (q.length >= 2 ? " open" : "");
-        ans.textContent = it.a;
-        if (it.code) { const pre = document.createElement("pre"); pre.textContent = it.code; ans.appendChild(pre); }
-        row.onclick = () => ans.classList.toggle("open");
-        card.appendChild(row); card.appendChild(ans); box.appendChild(card);
-      });
+    function normalizeQA(item, idx) {
+      return {
+        id: item.id || ('qa_' + idx),
+        cat: item.category || item.cat || 'General',
+        q: item.q || item.question || '',
+        a: item.a || item.answer || '',
+        code: item.code || ''
+      };
     }
-    drawTabs(); draw();
+
+    function normalizeCode(item, idx) {
+      return {
+        id: item.id || ('code_' + idx),
+        cat: item.category || item.cat || 'Loops & Strings',
+        q: item.title || item.q || item.question || '',
+        a: item.logic || item.explanation || item.a || '',
+        code: item.code || ''
+      };
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      currentCat = 'All';
+      document.getElementById('tabQA').classList.toggle('active', mode === 'qa');
+      document.getElementById('tabCode').classList.toggle('active', mode === 'code');
+      renderChips();
+      render();
+    }
+
+    function renderChips() {
+      const cats = currentMode === 'qa' ? QA_CATS : CODE_CATS;
+      const box = document.getElementById('chipContainer');
+      box.innerHTML = cats.map(c =>
+        `<button class="chip ${c === currentCat ? 'active' : ''}" onclick="selectCat('${c}')">${c}</button>`
+      ).join('');
+    }
+
+    function selectCat(cat) {
+      currentCat = cat;
+      renderChips();
+      render();
+    }
+
+    function toggleMark(e, id) {
+      e.stopPropagation();
+      if (completed[id]) delete completed[id];
+      else completed[id] = true;
+      localStorage.setItem('vara_sdet_done', JSON.stringify(completed));
+      render();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function render() {
+      const qaList = (window.QA_DATA || []).map(normalizeQA);
+      const codeList = (window.CODE_DATA || []).map(normalizeCode);
+      const allItems = [...qaList, ...codeList];
+      const doneCount = allItems.filter(x => completed[x.id]).length;
+      document.getElementById('progressBadge').textContent = `${doneCount}/${allItems.length}`;
+
+      const activeList = currentMode === 'qa' ? qaList : codeList;
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = activeList.filter(item => {
+        const matchCat = currentCat === 'All' || item.cat.toLowerCase() === currentCat.toLowerCase();
+        const matchQuery = !query || item.q.toLowerCase().includes(query) || item.a.toLowerCase().includes(query) || item.cat.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      const container = document.getElementById('listContainer');
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty">No matching questions found. Try clearing search or selecting "All".</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((item, i) => {
+        const isDone = !!completed[item.id];
+        const autoOpen = query.length > 0 ? 'open' : '';
+        return `
+          <div class="card ${isDone ? 'done' : ''} ${autoOpen}" onclick="this.classList.toggle('open')">
+            <div class="card-top">
+              <div>
+                <span class="cat-tag">${escapeHtml(item.cat)}</span>
+                <div class="q-title">${i + 1}. ${escapeHtml(item.q)}</div>
+              </div>
+              <button class="mark-btn" onclick="toggleMark(event, '${item.id}')">${isDone ? '✓ Done' : 'Mark'}</button>
+            </div>
+            <div class="ans-body">
+              <div>${escapeHtml(item.a)}</div>
+              ${item.code ? `<pre>${escapeHtml(item.code)}</pre>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    renderChips();
+    render();
   </script>
 </body>
 </html>
