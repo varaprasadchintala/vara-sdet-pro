@@ -6,28 +6,18 @@
   <title>VARA SDET 100+ PRO</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #131c31;
-      --border: #1e293b;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #2563eb;
-      --green: #16a34a;
-      --gold: #f59e0b;
+      --bg: #0b1120; --card: #131c31; --border: #1e293b;
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #2563eb;
+      --green: #16a34a; --gold: #f59e0b; --red: #dc2626;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); padding: 14px; max-width: 1100px; margin: 0 auto; }
     .header {
       background: linear-gradient(135deg, #172554, #0f172a);
-      border: 1px solid #f59e0b66;
-      border-radius: 12px;
-      padding: 14px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
+      border: 1px solid #f59e0b66; border-radius: 12px; padding: 14px 18px;
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
     }
-    .header h1 { font-size: 1.1rem; color: var(--gold); letter-spacing: 0.5px; }
+    .header h1 { font-size: 1.1rem; color: var(--gold); }
     .header p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
     .badge { background: #14532d; color: #4ade80; padding: 5px 12px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; }
     .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
@@ -36,11 +26,21 @@
       background: var(--card); color: var(--text); font-weight: 600; cursor: pointer; font-size: 0.92rem;
     }
     .tab-btn.active { background: var(--accent); border-color: #3b82f6; }
+    .search-wrap { display: flex; gap: 8px; margin-bottom: 12px; }
     .search-box {
-      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #334155;
-      background: #0f172a; color: var(--text); font-size: 0.95rem; margin-bottom: 12px; outline: none;
+      flex: 1; padding: 12px 14px; border-radius: 10px; border: 1px solid #334155;
+      background: #0f172a; color: var(--text); font-size: 0.95rem; outline: none;
     }
     .search-box:focus { border-color: #3b82f6; }
+    .mic-btn {
+      padding: 0 16px; border-radius: 10px; border: 1px solid #334155;
+      background: #1e293b; color: #fff; font-size: 1.2rem; cursor: pointer;
+    }
+    .mic-btn.listening { background: var(--red); border-color: #ef4444; }
+    .clear-btn {
+      padding: 0 12px; border-radius: 10px; border: 1px solid #334155;
+      background: #0f172a; color: var(--muted); font-size: 0.85rem; cursor: pointer;
+    }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .chip {
       padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border);
@@ -49,7 +49,7 @@
     .chip.active { background: var(--accent); color: #fff; border-color: #3b82f6; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-      padding: 14px; margin-bottom: 10px; transition: border-color 0.2s;
+      padding: 14px; margin-bottom: 10px;
     }
     .card.done { border-left: 4px solid var(--green); }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; cursor: pointer; }
@@ -60,7 +60,7 @@
       padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; cursor: pointer; white-space: nowrap;
     }
     .card.done .mark-btn { background: #14532d; color: #4ade80; border-color: #16a34a; }
-    .ans-body { margin-top: 10px; padding-top: 10px; border-top: 1px solid #1e293b; color: #cbd5e1; font-size: 0.9rem; line-height: 1.55; display: none; }
+    .ans-body { margin-top: 10px; padding-top: 10px; border-top: 1px solid #1e293b; color: #cbd5e1; font-size: 0.92rem; line-height: 1.55; display: none; }
     .card.open .ans-body { display: block; }
     pre {
       background: #090d16; border: 1px solid #1e293b; padding: 10px; border-radius: 8px;
@@ -74,7 +74,7 @@
   <div class="header">
     <div>
       <h1>⚡ VARA SDET 100+ PRO</h1>
-      <p>Real-Time Interview Scenarios & Simple Java Coding</p>
+      <p>Voice Search + Real-Time Interview Copilot</p>
     </div>
     <div class="badge" id="progressBadge">0/0</div>
   </div>
@@ -84,20 +84,25 @@
     <button class="tab-btn" id="tabCode" onclick="switchMode('code')">💻 Simple Coding</button>
   </div>
 
-  <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search topic, exception, ThreadLocal, Playwright, SQL..." oninput="render()" />
+  <div class="search-wrap">
+    <input type="text" id="searchInput" class="search-box" placeholder="🔍 Speak or type: parallel, stale, login, retry, join..." oninput="render()" />
+    <button class="mic-btn" id="micBtn" onclick="startVoiceSearch()" title="Voice Search">🎙️</button>
+    <button class="clear-btn" onclick="clearSearch()" title="Clear">✕</button>
+  </div>
 
   <div class="chips" id="chipContainer"></div>
   <div id="listContainer"></div>
-
-  <!-- Initialize global arrays before loading data files -->
 
   <script>
     var QA_DATA = window.QA_DATA = [];
     var CODE_DATA = window.CODE_DATA = [];
   </script>
 
-  <!-- Load all question & coding files -->
+  <!-- Data Files -->
   <script src="qa_hybrid_framework.js"></script>
+  <script src="qa_core_java_testng.js"></script>
+  <script src="qa_playwright_bdd.js"></script>
+  <script src="qa_api_sql_cicd.js"></script>
   <script src="qa_selenium.js"></script>
   <script src="qa_java_bdd.js"></script>
   <script src="qa_pw_api_sql.js"></script>
@@ -110,6 +115,20 @@
 
     const QA_CATS = ['All', 'Hybrid Framework', 'Selenium', 'Core Java', 'TestNG', 'Cucumber', 'Playwright', 'TypeScript', 'API', 'SQL', 'CI/CD & Git'];
     const CODE_CATS = ['All', 'List & Set', 'HashMap', 'Loops & Strings'];
+
+    const SYNONYMS = {
+      parallel: ['threadlocal', 'grid', 'thread-count', 'concurrent'],
+      retry: ['iretryanalyzer', 'iannotationtransformer', 'flaky', 'testng-failed'],
+      login: ['storagestate', 'auth', 'sso', 'session', 'token'],
+      mock: ['route', 'fulfill', 'stub', 'intercept'],
+      wait: ['explicit', 'implicit', 'fluent', 'auto-waiting', 'timeout', 'eager'],
+      table: ['filter', 'tr', 'pagination', 'row'],
+      popup: ['alert', 'vignette', 'overlay', 'intercepted', 'window'],
+      excel: ['poi', 'dataformatter', 'dataprovider', 'data-driven'],
+      serialize: ['jackson', 'objectmapper', 'pojo', 'deserialize'],
+      docker: ['container', 'shm-size', 'headless', 'github actions', 'pipeline'],
+      git: ['merge', 'conflict', 'rebase', 'cherry-pick', 'branch']
+    };
 
     function normalizeQA(item, idx) {
       return {
@@ -131,6 +150,35 @@
       };
     }
 
+    function startVoiceSearch() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) { alert("Voice search works on Chrome, Edge, and Safari iOS."); return; }
+      const rec = new SpeechRec();
+      rec.lang = 'en-US';
+      const btn = document.getElementById('micBtn');
+      btn.classList.add('listening');
+      rec.start();
+
+      rec.onresult = (e) => {
+        let spoken = e.results[0][0].transcript
+          .replace(/play rate|play right/gi, 'playwright')
+          .replace(/test ng/gi, 'testng')
+          .replace(/rest assured/gi, 'restassured')
+          .replace(/thread local/gi, 'threadlocal')
+          .replace(/storage state/gi, 'storagestate');
+        document.getElementById('searchInput').value = spoken;
+        btn.classList.remove('listening');
+        render();
+      };
+      rec.onerror = () => btn.classList.remove('listening');
+      rec.onend = () => btn.classList.remove('listening');
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      render();
+    }
+
     function switchMode(mode) {
       currentMode = mode;
       currentCat = 'All';
@@ -142,8 +190,7 @@
 
     function renderChips() {
       const cats = currentMode === 'qa' ? QA_CATS : CODE_CATS;
-      const box = document.getElementById('chipContainer');
-      box.innerHTML = cats.map(c =>
+      document.getElementById('chipContainer').innerHTML = cats.map(c =>
         `<button class="chip ${c === currentCat ? 'active' : ''}" onclick="selectCat('${c}')">${c}</button>`
       ).join('');
     }
@@ -174,23 +221,43 @@
       document.getElementById('progressBadge').textContent = `${doneCount}/${allItems.length}`;
 
       const activeList = currentMode === 'qa' ? qaList : codeList;
-      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const rawQuery = document.getElementById('searchInput').value.trim().toLowerCase();
+      const stopWords = ['what', 'is', 'the', 'difference', 'between', 'how', 'do', 'you', 'in', 'your', 'project', 'explain', 'can', 'tell', 'me', 'about', 'a', 'an', 'of', 'to', 'and', 'for', 'with', 'why', 'when', 'which', 'are', 'we'];
+      const baseWords = rawQuery.split(/\s+/).filter(w => w.length > 1 && !stopWords.includes(w));
 
-      const filtered = activeList.filter(item => {
+      let expandedWords = [...baseWords];
+      baseWords.forEach(w => { if (SYNONYMS[w]) expandedWords.push(...SYNONYMS[w]); });
+
+      const scored = activeList.map(item => {
         const matchCat = currentCat === 'All' || item.cat.toLowerCase() === currentCat.toLowerCase();
-        const matchQuery = !query || item.q.toLowerCase().includes(query) || item.a.toLowerCase().includes(query) || item.cat.toLowerCase().includes(query);
-        return matchCat && matchQuery;
-      });
+        if (!matchCat) return { item, score: -1 };
+        if (!rawQuery) return { item, score: 1 };
+
+        const qLow = item.q.toLowerCase();
+        const aLow = item.a.toLowerCase();
+        const cLow = item.cat.toLowerCase();
+        let score = 0;
+        if (qLow.includes(rawQuery)) score += 20;
+        if (aLow.includes(rawQuery)) score += 10;
+        expandedWords.forEach(kw => {
+          if (qLow.includes(kw)) score += 5;
+          if (cLow.includes(kw)) score += 3;
+          if (aLow.includes(kw)) score += 2;
+        });
+        return { item, score };
+      }).filter(x => x.score > 0);
+
+      if (rawQuery) scored.sort((a, b) => b.score - a.score);
 
       const container = document.getElementById('listContainer');
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="empty">No matching questions found. Try clearing search or selecting "All".</div>`;
+      if (scored.length === 0) {
+        container.innerHTML = `<div class="empty">No matching questions found. Tap ✕ to reset.</div>`;
         return;
       }
 
-      container.innerHTML = filtered.map((item, i) => {
+      container.innerHTML = scored.map(({ item }, i) => {
         const isDone = !!completed[item.id];
-        const autoOpen = query.length > 0 ? 'open' : '';
+        const autoOpen = (rawQuery.length > 0 && i < 3) ? 'open' : '';
         return `
           <div class="card ${isDone ? 'done' : ''} ${autoOpen}" onclick="this.classList.toggle('open')">
             <div class="card-top">
