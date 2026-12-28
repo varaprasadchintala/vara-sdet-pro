@@ -6,244 +6,96 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="VARA SDET" />
-  <title>VARA SDET PRO — Playwright, TS & Java</title>
-  <link id="sdetIcon" rel="apple-touch-icon" href="" />
-  <script>
-    (function() {
-      const c = document.createElement("canvas");
-      c.width = 512; c.height = 512;
-      const ctx = c.getContext("2d");
-      const bg = ctx.createLinearGradient(0, 0, 512, 512);
-      bg.addColorStop(0, "#050811"); bg.addColorStop(1, "#1e1b4b");
-      ctx.fillStyle = bg; ctx.fillRect(0, 0, 512, 512);
-      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 12;
-      ctx.strokeRect(24, 24, 464, 464);
-
-      // Center 3D V
-      const g = ctx.createLinearGradient(160, 110, 350, 310);
-      g.addColorStop(0, "#ffffff"); g.addColorStop(0.5, "#38bdf8"); g.addColorStop(1, "#a855f7");
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.moveTo(155, 130); ctx.lineTo(208, 130); ctx.lineTo(256, 285);
-      ctx.lineTo(304, 130); ctx.lineTo(357, 130); ctx.lineTo(280, 335); ctx.lineTo(232, 335);
-      ctx.closePath(); ctx.fill();
-
-      // Code Brackets < >
-      ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 18; ctx.lineCap = "round";
-      ctx.beginPath(); ctx.moveTo(125, 180); ctx.lineTo(80, 230); ctx.lineTo(125, 280); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(387, 180); ctx.lineTo(432, 230); ctx.lineTo(387, 280); ctx.stroke();
-
-      ctx.fillStyle = "#ffffff"; ctx.font = "900 34px -apple-system, Arial, sans-serif";
-      ctx.textAlign = "center"; ctx.fillText("VARA SDET", 256, 425);
-      ctx.fillStyle = "#38bdf8"; ctx.font = "700 20px Arial, sans-serif";
-      ctx.fillText("PW • TS • JAVA", 256, 462);
-      document.getElementById("sdetIcon").href = c.toDataURL("image/png");
-    })();
-  </script>
+  <title>VARA SDET 100+ PRO</title>
   <style>
-    :root { --bg: #060913; --card: #111827; --border: rgba(56, 189, 248, 0.25); --accent: #38bdf8; --purple: #a855f7; --gold: #fbbf24; --green: #10b981; --text: #f8fafc; --muted: #94a3b8; }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; background: radial-gradient(circle at top left, #1e1b4b 0%, #060913 50%); color: var(--text); padding: 16px 14px 40px; min-height: 100vh; }
-    .hero { background: linear-gradient(135deg, rgba(30,41,59,0.9), rgba(15,23,42,0.95)); border: 1px solid rgba(168,85,247,0.45); border-radius: 20px; padding: 15px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
-    .tag { font-size: 10px; letter-spacing: 1.4px; color: var(--gold); font-weight: 800; }
-    h1 { font-size: 20px; margin: 3px 0; background: linear-gradient(90deg, #fff, #38bdf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; }
-    .sub { font-size: 11px; color: var(--muted); }
-    .stat { background: rgba(16,185,129,0.15); border: 1px solid var(--green); padding: 8px 12px; border-radius: 14px; text-align: center; }
-    .stat-num { font-size: 17px; font-weight: 900; color: var(--green); }
-    .stat-lbl { font-size: 10px; color: var(--muted); }
-
-    .search-box { width: 100%; background: #0b1120; border: 1px solid #334155; color: #fff; padding: 11px 14px; border-radius: 12px; font-size: 14px; margin-bottom: 12px; }
-    .search-box:focus { outline: none; border-color: var(--accent); }
-
-    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab { background: var(--card); border: 1px solid #26334d; color: var(--muted); padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer; }
-    .tab.active { background: linear-gradient(90deg, #38bdf8, #8b5cf6); color: #fff; border: none; box-shadow: 0 4px 12px rgba(139,92,246,0.35); }
-
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
-    .q-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; cursor: pointer; }
-    .q-title { font-weight: 700; font-size: 14.5px; color: #f1f5f9; line-height: 1.4; }
-    .cat-pill { font-size: 10px; background: rgba(56,189,248,0.15); color: var(--accent); padding: 3px 8px; border-radius: 8px; font-weight: 700; display: inline-block; margin-bottom: 5px; }
-    .ans-box { display: none; margin-top: 12px; padding-top: 10px; border-top: 1px solid #1e293b; font-size: 13.5px; color: #cbd5e1; line-height: 1.55; }
-    .ans-box.open { display: block; }
-    pre { background: #04070f; border: 1px solid #1e293b; padding: 10px; border-radius: 10px; overflow-x: auto; font-family: "SF Mono", Menlo, monospace; font-size: 12px; color: #38bdf8; margin: 8px 0 0; }
-    .rev-btn { background: #1e293b; color: #94a3b8; border: 1px solid #334155; padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
-    .rev-btn.done { background: var(--green); color: #022c22; border: none; }
-
-    .add-panel { background: #0f172a; border: 1px dashed #38bdf8; border-radius: 16px; padding: 14px; margin-bottom: 14px; display: none; }
-    .add-panel input, .add-panel textarea, .add-panel select { width: 100%; background: #060913; border: 1px solid #334155; color: #fff; padding: 9px; border-radius: 8px; margin-bottom: 8px; font-size: 13px; }
-    .btn-primary { background: linear-gradient(90deg, #38bdf8, #8b5cf6); color: #fff; border: none; padding: 10px 14px; border-radius: 10px; font-weight: 700; width: 100%; cursor: pointer; margin-bottom: 12px; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { margin: 0; background: #060913; color: #f8fafc; padding: 14px 12px 40px; }
+    .hero { background: #111827; border: 1px solid #fbbf24; border-radius: 16px; padding: 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    h1 { font-size: 18px; margin: 0; color: #38bdf8; }
+    .sub { font-size: 11px; color: #94a3b8; margin-top: 3px; }
+    .stat { background: #064e3b; color: #34d399; padding: 6px 10px; border-radius: 10px; font-weight: 800; font-size: 13px; }
+    .nav { display: flex; gap: 8px; margin-bottom: 10px; }
+    .nbtn { flex: 1; padding: 11px; background: #111827; border: 1px solid #334155; color: #94a3b8; border-radius: 10px; font-weight: 700; cursor: pointer; }
+    .nbtn.active { background: #1d4ed8; color: #fff; border-color: #38bdf8; }
+    .search { width: 100%; background: #0f172a; border: 1.5px solid #38bdf8; color: #fff; padding: 11px; border-radius: 10px; font-size: 14px; margin-bottom: 10px; }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; }
+    .tab { background: #111827; border: 1px solid #334155; color: #94a3b8; padding: 7px 12px; border-radius: 18px; font-size: 12px; white-space: nowrap; cursor: pointer; }
+    .tab.active { background: #38bdf8; color: #060913; font-weight: 800; border: none; }
+    .card { background: #111827; border: 1px solid #1e293b; border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+    .qrow { display: flex; justify-content: space-between; gap: 8px; cursor: pointer; }
+    .pill { font-size: 10px; background: #1e293b; color: #38bdf8; padding: 2px 7px; border-radius: 5px; font-weight: 700; display: inline-block; margin-bottom: 4px; }
+    .qtxt { font-weight: 700; font-size: 14px; line-height: 1.4; }
+    .ans { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid #1e293b; font-size: 13px; color: #cbd5e1; line-height: 1.55; white-space: pre-line; }
+    .ans.open { display: block; }
+    pre { background: #02040a; border: 1px solid #1e293b; padding: 10px; border-radius: 8px; overflow-x: auto; font-size: 12px; color: #38bdf8; margin-top: 8px; }
+    .mbtn { background: #1e293b; color: #94a3b8; border: none; padding: 6px 9px; border-radius: 7px; font-size: 11px; font-weight: 700; height: fit-content; }
+    .mbtn.done { background: #10b981; color: #022c22; }
   </style>
 </head>
 <body>
   <div class="hero">
-    <div>
-      <div class="tag">⚡ TRAVEL & INTERVIEW REVISION VAULT</div>
-      <h1>VARA SDET PRO</h1>
-      <div class="sub">Playwright • TypeScript • Core Java • Coding</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num" id="revCount">0/0</div>
-      <div class="stat-lbl">REVISED</div>
-    </div>
+    <div><h1>⚡ VARA SDET 100+ PRO</h1><div class="sub">Real-Time Scenarios & Simple Java Coding</div></div>
+    <div class="stat" id="countBox">0/0</div>
   </div>
-
-  <input type="text" class="search-box" id="searchInput" placeholder="🔍 Search Playwright, TS, Java, String, POM..." oninput="renderCards()" />
-
-  <button class="btn-primary" onclick="toggleAddForm()">+ Add My Own Q&A / Code Note</button>
-  <div class="add-panel" id="addPanel">
-    <select id="newCat">
-      <option value="Playwright">Playwright</option>
-      <option value="TypeScript">TypeScript</option>
-      <option value="Core Java">Core Java</option>
-      <option value="Java Coding">Java Coding</option>
-    </select>
-    <input type="text" id="newQ" placeholder="Enter Question / Topic title..." />
-    <textarea id="newA" rows="3" placeholder="Enter Explanation / Answer..."></textarea>
-    <textarea id="newCode" rows="3" placeholder="Optional Code Snippet..."></textarea>
-    <button class="btn-primary" style="margin-bottom:0;" onclick="saveCustomNote()">Save to My Phone</button>
+  <div class="nav">
+    <button class="nbtn active" id="btnQA" onclick="setMode('qa')">📚 Real-Time Q&A</button>
+    <button class="nbtn" id="btnCode" onclick="setMode('code')">💻 Simple Coding</button>
   </div>
+  <input type="text" class="search" id="qSearch" placeholder="🔍 Search topic, exception, List, Map, SQL..." oninput="draw()" />
+  <div class="tabs" id="catBar"></div>
+  <div id="listBox"></div>
 
-  <div class="tabs" id="catTabs"></div>
-  <div id="cardsContainer"></div>
+  <script>window.QA_DATA = []; window.CODE_DATA = [];</script>
+  <script src="coding.js"></script>
+  <script src="qa_selenium.js"></script>
+  <script src="qa_java_bdd.js"></script>
+  <script src="qa_pw_api_sql.js"></script>
   <script>
-    const defaultNotes = [
-      // PLAYWRIGHT
-      { cat: "Playwright", q: "Why Playwright over Selenium? (Architecture)", a: "Playwright uses a single WebSocket connection (bi-directional) instead of Selenium's HTTP request-response per command. It supports auto-waiting, network interception, multi-tab/context isolation, and built-in Trace Viewer.", code: "const browser = await chromium.launch({ headless: false });\nconst context = await browser.newContext();\nconst page = await context.newPage();\nawait page.goto('https://example.com');" },
-      { cat: "Playwright", q: "Playwright Best Locators (User-Facing)", a: "Playwright recommends resilient locators over brittle XPaths: getByRole(), getByText(), getByLabel(), getByPlaceholder(), and getByTestId().", code: "await page.getByRole('button', { name: 'Login' }).click();\nawait page.getByLabel('Username').fill('vara');\nawait expect(page.getByText('Welcome')).toBeVisible();" },
-      { cat: "Playwright", q: "Auto-Waiting & Web-First Assertions", a: "Playwright automatically waits for elements to be visible, stable, enabled, and attached before clicking. Web-first assertions retry automatically until timeout.", code: "// Retries automatically up to 5s\nawait expect(page.locator('.status')).toHaveText('Success');" },
-      { cat: "Playwright", q: "Handling Frames, Popups & Multiple Tabs", a: "Use frameLocator() for iframes and context.waitForEvent('page') for new browser tabs/windows.", code: "const frame = page.frameLocator('#pay-frame');\nawait frame.getByRole('button', { name: 'Pay' }).click();\n\nconst [newTab] = await Promise.all([\n  context.waitForEvent('page'),\n  page.click('a[target=_blank]')\n]);" },
-      { cat: "Playwright", q: "API Testing & Request Interception in Playwright", a: "Use request fixture for pure API calls and page.route() to mock or block network requests.", code: "const res = await request.post('/api/login', { data: { user: 'vara' } });\nexpect(res.status()).toBe(200);\n\nawait page.route('**/*.png', route => route.abort());" },
-      { cat: "Playwright", q: "Fixtures & StorageState (Skip Login)", a: "Save authenticated cookies/localStorage once into auth.json and reuse it across all tests to save execution time.", code: "await page.context().storageState({ path: 'auth.json' });\n// In playwright.config.ts:\nuse: { storageState: 'auth.json' }" },
-
-      // TYPESCRIPT
-      { cat: "TypeScript", q: "Interface vs Type in TypeScript", a: "Both define object shapes. 'interface' supports declaration merging and is best for Page Object models; 'type' supports unions, intersections, and primitives.", code: "interface User { id: number; name: string; }\ntype Status = 'PASS' | 'FAIL' | 'SKIP';" },
-      { cat: "TypeScript", q: "Async / Await & Promises in TS", a: "Every Playwright action returns a Promise. Always use 'await' inside an 'async' function to prevent race conditions.", code: "async function login(page: Page, user: string): Promise<void> {\n  await page.fill('#user', user);\n  await page.click('#submit');\n}" },
-      { cat: "TypeScript", q: "Generics & Optional Properties (?)", a: "Generics create reusable type-safe functions/classes. '?' marks optional fields.", code: "interface TestData { url: string; timeout?: number; }\nfunction getFirst<T>(arr: T[]): T { return arr[0]; }" },
-      { cat: "TypeScript", q: "Array Methods: map, filter, reduce", a: "Essential for handling lists of web elements or API JSON arrays in TypeScript.", code: "const prices = [100, 250, 400];\nconst high = prices.filter(p => p > 150);\nconst total = prices.reduce((sum, p) => sum + p, 0);" },
-
-      // CORE JAVA
-      { cat: "Core Java", q: "OOPs Concepts in Automation Framework", a: "1. Abstraction: Interfaces/BasePage. 2. Encapsulation: Private WebElements + public methods (POM). 3. Inheritance: BaseTest extended by Test classes. 4. Polymorphism: Method overloading & overriding.", code: "public class LoginPage extends BasePage {\n  private By userField = By.id(\"user\");\n  public void enterUser(String u) { type(userField, u); }\n}" },
-      { cat: "Core Java", q: "String vs StringBuilder vs StringBuffer", a: "String is immutable (stored in String Constant Pool). StringBuilder is mutable & fast (not thread-safe). StringBuffer is mutable & thread-safe (synchronized).", code: "StringBuilder sb = new StringBuilder(\"Vara\");\nsb.append(\" SDET\"); // Modifies same object" },
-      { cat: "Core Java", q: "List vs Set vs Map (Collections)", a: "List (ArrayList): Ordered, allows duplicates. Set (HashSet/LinkedHashSet): No duplicates. Map (HashMap): Key-Value pairs, unique keys (used for test data/JSON).", code: "Map<String, String> data = new HashMap<>();\ndata.put(\"env\", \"QA\");\nSet<String> windows = driver.getWindowHandles();" },
-      { cat: "Core Java", q: "Checked vs Unchecked Exceptions & Handling", a: "Checked (IOException, SQLException) caught at compile-time. Unchecked (NullPointerException, NoSuchElementException) occur at runtime. Handled via try-catch-finally.", code: "try { element.click(); }\ncatch (ElementClickInterceptedException e) { jsClick(element); }" },
-
-      // JAVA CODING PROBLEMS
-      { cat: "Java Coding", q: "1. Reverse a String & Check Palindrome", a: "Loop from end to start without using built-in reverse(), then compare with original.", code: "String s = \"madam\", rev = \"\";\nfor(int i = s.length()-1; i >= 0; i--) rev += s.charAt(i);\nSystem.out.println(s.equals(rev) ? \"Palindrome\" : \"Not\");" },
-      { cat: "Java Coding", q: "2. Count Character Frequency in String", a: "Use HashMap<Character, Integer> to count occurrences of each character.", code: "String s = \"automation\";\nMap<Character, Integer> map = new HashMap<>();\nfor(char c : s.toCharArray()) map.put(c, map.getOrDefault(c, 0) + 1);\nSystem.out.println(map);" },
-      { cat: "Java Coding", q: "3. Find Duplicate Elements in an Array", a: "Use HashSet: set.add() returns false if the element already exists.", code: "int[] arr = {1, 2, 3, 2, 4, 1};\nSet<Integer> seen = new HashSet<>();\nfor(int n : arr) if(!seen.add(n)) System.out.println(\"Dup: \" + n);" },
-      { cat: "Java Coding", q: "4. Second Largest Number in Array", a: "Track 'first' and 'second' max in a single O(n) pass without sorting.", code: "int[] a = {12, 35, 1, 10, 34};\nint first = Integer.MIN_VALUE, second = Integer.MIN_VALUE;\nfor(int n : a) {\n  if(n > first) { second = first; first = n; }\n  else if(n > second && n != first) second = n;\n}\nSystem.out.println(second);" },
-      { cat: "Java Coding", q: "5. Reverse Each Word in a Sentence", a: "Split sentence by space, reverse each word, and join back.", code: "String str = \"Playwright with TypeScript\";\nfor(String w : str.split(\" \")) {\n  System.out.print(new StringBuilder(w).reverse() + \" \");\n}" },
-      { cat: "Java Coding", q: "6. Check Anagram Strings", a: "Convert both strings to char arrays, sort them, and check Arrays.equals().", code: "char[] a = \"listen\".toCharArray(), b = \"silent\".toCharArray();\nArrays.sort(a); Arrays.sort(b);\nSystem.out.println(Arrays.equals(a, b));" },
-      { cat: "Java Coding", q: "7. Fibonacci Series & Prime Check", a: "Swap a & b in loop for Fibonacci; check divisibility up to sqrt(n) for Prime.", code: "int a = 0, b = 1;\nfor(int i = 0; i < 7; i++) {\n  System.out.print(a + \" \");\n  int c = a + b; a = b; b = c;\n}" }
-    ];
-
-    const categories = ["All", "Playwright", "TypeScript", "Core Java", "Java Coding"];
-    let activeCat = "All";
-    let customNotes = JSON.parse(localStorage.getItem("varaSdetCustom") || "[]");
-    let revisedMap = JSON.parse(localStorage.getItem("varaSdetRevised") || "{}");
-
-    function getAllNotes() { return [...customNotes, ...defaultNotes]; }
-
-    function renderTabs() {
-      const box = document.getElementById("catTabs");
-      box.innerHTML = "";
-      categories.forEach(cat => {
+    let mode = "qa", cat = "All", done = JSON.parse(localStorage.getItem("varaDone100") || "{}");
+    function setMode(m) {
+      mode = m; cat = "All";
+      document.getElementById("btnQA").classList.toggle("active", m === "qa");
+      document.getElementById("btnCode").classList.toggle("active", m === "code");
+      drawTabs(); draw();
+    }
+    function drawTabs() {
+      const bar = document.getElementById("catBar"); bar.innerHTML = "";
+      const cats = mode === "qa"
+        ? ["All", "Selenium", "Core Java", "TestNG", "Cucumber", "Playwright", "TypeScript", "API", "SQL"]
+        : ["All", "List & Set", "HashMap", "Loops & Strings"];
+      cats.forEach(c => {
         const b = document.createElement("button");
-        b.className = "tab" + (cat === activeCat ? " active" : "");
-        b.textContent = cat;
-        b.onclick = () => { activeCat = cat; renderTabs(); renderCards(); };
-        box.appendChild(b);
+        b.className = "tab" + (c === cat ? " active" : ""); b.textContent = c;
+        b.onclick = () => { cat = c; drawTabs(); draw(); }; bar.appendChild(b);
       });
     }
+    function draw() {
+      const box = document.getElementById("listBox"), q = document.getElementById("qSearch").value.trim().toLowerCase();
+      const all = [...window.QA_DATA, ...window.CODE_DATA];
+      let dCount = 0; all.forEach(x => { if (done[x.q]) dCount++; });
+      document.getElementById("countBox").textContent = dCount + "/" + all.length;
 
-    function renderCards() {
-      const container = document.getElementById("cardsContainer");
-      const query = document.getElementById("searchInput").value.toLowerCase();
-      const all = getAllNotes();
-      container.innerHTML = "";
+      const src = q ? all : (mode === "qa" ? window.QA_DATA : window.CODE_DATA);
+      box.innerHTML = "";
+      src.forEach(it => {
+        if (!q && cat !== "All" && it.cat !== cat) return;
+        if (q && !(it.q + it.a + it.cat + (it.code || "")).toLowerCase().includes(q)) return;
+        const card = document.createElement("div"); card.className = "card";
+        const row = document.createElement("div"); row.className = "qrow";
+        row.innerHTML = '<div><span class="pill">' + it.cat + '</span><div class="qtxt">' + it.q + '</div></div>';
+        const mb = document.createElement("button"); mb.className = "mbtn" + (done[it.q] ? " done" : "");
+        mb.textContent = done[it.q] ? "✓ Done" : "Mark";
+        mb.onclick = e => { e.stopPropagation(); done[it.q] = !done[it.q]; localStorage.setItem("varaDone100", JSON.stringify(done)); draw(); };
+        row.appendChild(mb);
 
-      let revTotal = 0;
-      all.forEach((item, i) => { if (revisedMap[item.q]) revTotal++; });
-      document.getElementById("revCount").textContent = `${revTotal}/${all.length}`;
-
-      all.forEach((item) => {
-        if (activeCat !== "All" && item.cat !== activeCat) return;
-        const match = item.q.toLowerCase().includes(query) || item.a.toLowerCase().includes(query) || (item.code && item.code.toLowerCase().includes(query));
-        if (!match) return;
-
-        const isRev = !!revisedMap[item.q];
-        const card = document.createElement("div");
-        card.className = "card";
-
-        const qRow = document.createElement("div");
-        qRow.className = "q-row";
-
-        const left = document.createElement("div");
-        const pill = document.createElement("span");
-        pill.className = "cat-pill";
-        pill.textContent = item.cat;
-        const title = document.createElement("div");
-        title.className = "q-title";
-        title.textContent = item.q;
-        left.appendChild(pill);
-        left.appendChild(title);
-
-        const revBtn = document.createElement("button");
-        revBtn.className = "rev-btn" + (isRev ? " done" : "");
-        revBtn.textContent = isRev ? "✓ Revised" : "Mark";
-        revBtn.onclick = (e) => {
-          e.stopPropagation();
-          revisedMap[item.q] = !revisedMap[item.q];
-          localStorage.setItem("varaSdetRevised", JSON.stringify(revisedMap));
-          renderCards();
-        };
-
-        qRow.appendChild(left);
-        qRow.appendChild(revBtn);
-
-        const ansBox = document.createElement("div");
-        ansBox.className = "ans-box";
-        const ansText = document.createElement("div");
-        ansText.textContent = item.a;
-        ansBox.appendChild(ansText);
-
-        if (item.code) {
-          const pre = document.createElement("pre");
-          pre.textContent = item.code;
-          ansBox.appendChild(pre);
-        }
-
-        qRow.onclick = () => ansBox.classList.toggle("open");
-
-        card.appendChild(qRow);
-        card.appendChild(ansBox);
-        container.appendChild(card);
+        const ans = document.createElement("div"); ans.className = "ans" + (q.length >= 2 ? " open" : "");
+        ans.textContent = it.a;
+        if (it.code) { const pre = document.createElement("pre"); pre.textContent = it.code; ans.appendChild(pre); }
+        row.onclick = () => ans.classList.toggle("open");
+        card.appendChild(row); card.appendChild(ans); box.appendChild(card);
       });
     }
-
-    function toggleAddForm() {
-      const p = document.getElementById("addPanel");
-      p.style.display = p.style.display === "block" ? "none" : "block";
-    }
-
-    function saveCustomNote() {
-      const cat = document.getElementById("newCat").value;
-      const q = document.getElementById("newQ").value.trim();
-      const a = document.getElementById("newA").value.trim();
-      const code = document.getElementById("newCode").value.trim();
-      if (!q || !a) return alert("Please enter Question and Answer!");
-      customNotes.unshift({ cat, q, a, code });
-      localStorage.setItem("varaSdetCustom", JSON.stringify(customNotes));
-      document.getElementById("newQ").value = "";
-      document.getElementById("newA").value = "";
-      document.getElementById("newCode").value = "";
-      toggleAddForm();
-      renderCards();
-    }
-
-    renderTabs();
-    renderCards();
+    drawTabs(); draw();
   </script>
 </body>
 </html>
