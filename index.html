@@ -8,65 +8,76 @@
     :root {
       --bg: #0b1120; --card: #131c31; --border: #1e293b;
       --text: #f1f5f9; --muted: #94a3b8; --accent: #2563eb;
-      --green: #16a34a; --gold: #f59e0b; --red: #dc2626;
+      --sub: #0f766e; --green: #16a34a; --gold: #f59e0b; --red: #dc2626;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); padding: 14px; max-width: 1100px; margin: 0 auto; }
     .header {
       background: linear-gradient(135deg, #172554, #0f172a);
-      border: 1px solid #f59e0b66; border-radius: 12px; padding: 14px 18px;
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
+      border: 1px solid #f59e0b66; border-radius: 12px; padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
     }
-    .header h1 { font-size: 1.1rem; color: var(--gold); }
-    .header p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .header h1 { font-size: 1.05rem; color: var(--gold); }
+    .header p { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
     .badge { background: #14532d; color: #4ade80; padding: 5px 12px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; }
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     .tab-btn {
-      padding: 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); font-weight: 600; cursor: pointer; font-size: 0.92rem;
+      padding: 11px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-weight: 600; cursor: pointer; font-size: 0.9rem;
     }
     .tab-btn.active { background: var(--accent); border-color: #3b82f6; }
-    .search-wrap { display: flex; gap: 8px; margin-bottom: 12px; }
+    .search-wrap { display: flex; gap: 8px; margin-bottom: 10px; }
     .search-box {
-      flex: 1; padding: 12px 14px; border-radius: 10px; border: 1px solid #334155;
-      background: #0f172a; color: var(--text); font-size: 0.95rem; outline: none;
+      flex: 1; padding: 11px 14px; border-radius: 10px; border: 1px solid #334155;
+      background: #0f172a; color: var(--text); font-size: 0.94rem; outline: none;
     }
     .search-box:focus { border-color: #3b82f6; }
     .mic-btn {
-      padding: 0 16px; border-radius: 10px; border: 1px solid #334155;
-      background: #1e293b; color: #fff; font-size: 1.2rem; cursor: pointer;
+      padding: 0 15px; border-radius: 10px; border: 1px solid #334155;
+      background: #1e293b; color: #fff; font-size: 1.15rem; cursor: pointer;
     }
     .mic-btn.listening { background: var(--red); border-color: #ef4444; }
     .clear-btn {
       padding: 0 12px; border-radius: 10px; border: 1px solid #334155;
       background: #0f172a; color: var(--muted); font-size: 0.85rem; cursor: pointer;
     }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
     .chip {
-      padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--card); color: var(--muted); font-size: 0.8rem; cursor: pointer; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); color: var(--muted); font-size: 0.78rem; cursor: pointer; font-weight: 600;
     }
     .chip.active { background: var(--accent); color: #fff; border-color: #3b82f6; }
+    .sub-tree {
+      display: none; flex-wrap: wrap; gap: 7px; padding: 10px; margin-bottom: 12px;
+      background: #0f172a; border: 1px dashed #334155; border-radius: 10px; align-items: center;
+    }
+    .sub-tree.show { display: flex; }
+    .tree-label { font-size: 0.74rem; color: var(--gold); font-weight: 700; margin-right: 4px; }
+    .sub-chip {
+      padding: 5px 11px; border-radius: 8px; border: 1px solid #1e293b;
+      background: #1e293b; color: #e2e8f0; font-size: 0.78rem; cursor: pointer; font-weight: 600;
+    }
+    .sub-chip.active { background: var(--sub); color: #fff; border-color: #14b8a6; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-      padding: 14px; margin-bottom: 10px;
+      padding: 13px; margin-bottom: 10px;
     }
     .card.done { border-left: 4px solid var(--green); }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; cursor: pointer; }
-    .cat-tag { font-size: 0.72rem; color: #60a5fa; font-weight: 700; text-transform: uppercase; margin-bottom: 4px; display: block; }
-    .q-title { font-size: 0.96rem; font-weight: 600; line-height: 1.4; }
+    .cat-tag { font-size: 0.7rem; color: #60a5fa; font-weight: 700; text-transform: uppercase; margin-bottom: 4px; display: block; }
+    .q-title { font-size: 0.94rem; font-weight: 600; line-height: 1.4; }
     .mark-btn {
       background: #1e293b; color: var(--muted); border: 1px solid #334155;
       padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; cursor: pointer; white-space: nowrap;
     }
     .card.done .mark-btn { background: #14532d; color: #4ade80; border-color: #16a34a; }
-    .ans-body { margin-top: 10px; padding-top: 10px; border-top: 1px solid #1e293b; color: #cbd5e1; font-size: 0.92rem; line-height: 1.55; display: none; }
+    .ans-body { margin-top: 10px; padding-top: 10px; border-top: 1px solid #1e293b; color: #cbd5e1; font-size: 0.9rem; line-height: 1.55; display: none; }
     .card.open .ans-body { display: block; }
     pre {
       background: #090d16; border: 1px solid #1e293b; padding: 10px; border-radius: 8px;
       overflow-x: auto; color: #93c5fd; font-size: 0.82rem; margin-top: 8px; line-height: 1.45;
     }
-    .empty { text-align: center; color: var(--muted); padding: 30px 10px; }
+    .empty { text-align: center; color: var(--muted); padding: 25px 10px; }
   </style>
 </head>
 <body>
@@ -74,7 +85,7 @@
   <div class="header">
     <div>
       <h1>⚡ VARA SDET 100+ PRO</h1>
-      <p>Voice Search + Real-Time Interview Copilot</p>
+      <p>2-Level Topic Tree + Voice Interview Copilot</p>
     </div>
     <div class="badge" id="progressBadge">0/0</div>
   </div>
@@ -85,15 +96,14 @@
   </div>
 
   <div class="search-wrap">
-    <input type="text" id="searchInput" class="search-box" placeholder="🔍 Speak or type: parallel, stale, login, retry, join..." oninput="render()" />
+    <input type="text" id="searchInput" class="search-box" placeholder="🔍 Speak or type: failed tests, waits, postman, status codes..." oninput="render()" />
     <button class="mic-btn" id="micBtn" onclick="startVoiceSearch()" title="Voice Search">🎙️</button>
     <button class="clear-btn" onclick="clearSearch()" title="Clear">✕</button>
   </div>
 
   <div class="chips" id="chipContainer"></div>
-  <div id="listContainer"></div>
-
-  <script>
+  <div class="sub-tree" id="subTreeContainer"></div>
+  <div id="listContainer"></div>  <script>
     var QA_DATA = window.QA_DATA = [];
     var CODE_DATA = window.CODE_DATA = [];
   </script>
@@ -111,23 +121,82 @@
   <script>
     let currentMode = 'qa';
     let currentCat = 'All';
+    let currentSub = 'All';
     let completed = JSON.parse(localStorage.getItem('vara_sdet_done') || '{}');
 
     const QA_CATS = ['All', 'Hybrid Framework', 'Selenium', 'Core Java', 'TestNG', 'Cucumber', 'Playwright', 'TypeScript', 'API', 'SQL', 'CI/CD & Git'];
     const CODE_CATS = ['All', 'List & Set', 'HashMap', 'Loops & Strings'];
 
+    const SUB_TREE = {
+      'Hybrid Framework': [
+        { label: 'Architecture', keys: ['start', 'act', 'check', 'save', 'architecture', 'src/main'] },
+        { label: 'Failed Tests', keys: ['retry', 'iretryanalyzer', 'iannotationtransformer', 'failed', 'screenshot', 'triage'] },
+        { label: 'Parallel & ThreadLocal', keys: ['threadlocal', 'parallel', 'static'] },
+        { label: 'Ad Popups & Cart', keys: ['vignette', 'ad', 'host-resolver', 'idempotent', 'cart', 'eager'] },
+        { label: 'Logs & AI Tools', keys: ['log4j', 'slf4j', 'copilot', 'claude', 'credentials', 'gdpr'] }
+      ],
+      'Selenium': [
+        { label: 'Waits', keys: ['wait', 'implicit', 'explicit', 'fluent', 'eager'] },
+        { label: 'Exceptions', keys: ['exception', 'stale', 'intercepted', 'invalidselector', 'nosuchelement'] },
+        { label: 'Locators & POM', keys: ['findby', 'findbys', 'findall', 'xpath', 'css', 'pagefactory'] },
+        { label: 'Frames, Popups & Tables', keys: ['iframe', 'frame', 'alert', 'auth', 'table', 'pagination', 'dropdown', 'window'] },
+        { label: 'Shadow, SVG & Files', keys: ['shadow', 'svg', 'download', 'upload', 'cdp', 'grid', 'window-size'] }
+      ],
+      'Core Java': [
+        { label: 'OOPs & Keywords', keys: ['oops', 'encapsulation', 'inheritance', 'polymorphism', 'abstraction', 'static', 'final', 'interface', 'abstract'] },
+        { label: 'Collections (List/Set/Map)', keys: ['arraylist', 'linkedlist', 'hashset', 'treeset', 'hashmap', 'hashtable', 'comparable', 'comparator'] },
+        { label: 'Strings & Equals', keys: ['string', 'stringbuilder', 'stringbuffer', 'equals', '=='] },
+        { label: 'Exceptions', keys: ['exception', 'checked', 'unchecked', 'throw', 'throws', 'try-with-resources', 'finally'] }
+      ],
+      'TestNG': [
+        { label: 'Failed Tests & Retry', keys: ['failed', 'retry', 'iretryanalyzer', 'iannotationtransformer', 'listener'] },
+        { label: 'Annotations & Priority', keys: ['annotation', 'beforesuite', 'priority', 'dependsonmethods', 'skip'] },
+        { label: 'Parallel & DataProvider', keys: ['parallel', 'dataprovider', 'parameters', 'invocationcount', 'groups'] },
+        { label: 'Assertions', keys: ['assert', 'hard', 'soft', 'assertall'] }
+      ],
+      'Cucumber': [
+        { label: 'Scenario vs Outline', keys: ['scenario', 'outline', 'examples', 'datatable', 'gherkin', 'declarative'] },
+        { label: 'Hooks & Background', keys: ['hook', 'before', 'after', 'background', 'tagged', 'screenshot'] },
+        { label: 'Runner, Tags & Pico', keys: ['dryrun', 'cucumberoptions', 'tags', 'picocontainer', 'parallel'] }
+      ],
+      'Playwright': [
+        { label: 'Architecture & Waits', keys: ['architecture', 'websocket', 'actionability', 'auto-waiting', 'assertion', 'web-first'] },
+        { label: 'Locators & Tables', keys: ['getbyrole', 'locator', 'filter', 'table', 'iframe', 'shadow'] },
+        { label: 'Auth (storageState)', keys: ['storagestate', 'sso', 'login', 'browsercontext'] },
+        { label: 'API Mocking & Request', keys: ['route', 'fulfill', 'mock', 'request'] },
+        { label: 'Trace, Tabs & Files', keys: ['trace', 'fixture', 'tab', 'dialog', 'upload', 'download', 'config'] }
+      ],
+      'TypeScript': [
+        { label: 'Types & Interfaces', keys: ['typescript', 'interface', 'type'] },
+        { label: 'Async / Await & POM', keys: ['await', 'promise', 'readonly', 'private'] }
+      ],
+      'API': [
+        { label: 'RestAssured Core', keys: ['requestspecification', 'queryparam', 'pathparam', 'chain', 'multipart', 'ssl'] },
+        { label: 'Serialization & Schema', keys: ['jackson', 'objectmapper', 'pojo', 'serialize', 'schema', 'jsonpath'] },
+        { label: 'Status Codes & Methods', keys: ['400', '401', '403', '404', '500', 'put', 'patch', 'post'] },
+        { label: 'Postman', keys: ['postman', 'pm.test', 'precedence', 'environment'] }
+      ],
+      'SQL': [
+        { label: 'Joins & JDBC', keys: ['join', 'inner', 'left', 'jdbc', 'preparedstatement'] },
+        { label: 'Queries & Duplicates', keys: ['duplicate', 'having', 'group by', 'highest', 'dense_rank', 'where'] },
+        { label: 'Commands & Keys', keys: ['delete', 'truncate', 'drop', 'union', 'primary key', 'foreign key'] }
+      ],
+      'CI/CD & Git': [
+        { label: 'Docker & Containers', keys: ['docker', 'shm-size', 'root', 'standalone-chrome', 'headless'] },
+        { label: 'GitHub Actions & Maven', keys: ['github actions', 'always()', 'cache', 'maven', 'artifact'] },
+        { label: 'Git Commands', keys: ['git', 'merge', 'conflict', 'fetch', 'pull', 'rebase', 'stash', 'cherry-pick'] }
+      ]
+    };
+
     const SYNONYMS = {
+      failed: ['retry', 'iretryanalyzer', 'iannotationtransformer', 'testng-failed', 'flaky'],
       parallel: ['threadlocal', 'grid', 'thread-count', 'concurrent'],
-      retry: ['iretryanalyzer', 'iannotationtransformer', 'flaky', 'testng-failed'],
       login: ['storagestate', 'auth', 'sso', 'session', 'token'],
       mock: ['route', 'fulfill', 'stub', 'intercept'],
       wait: ['explicit', 'implicit', 'fluent', 'auto-waiting', 'timeout', 'eager'],
-      table: ['filter', 'tr', 'pagination', 'row'],
       popup: ['alert', 'vignette', 'overlay', 'intercepted', 'window'],
-      excel: ['poi', 'dataformatter', 'dataprovider', 'data-driven'],
-      serialize: ['jackson', 'objectmapper', 'pojo', 'deserialize'],
-      docker: ['container', 'shm-size', 'headless', 'github actions', 'pipeline'],
-      git: ['merge', 'conflict', 'rebase', 'cherry-pick', 'branch']
+      excel: ['poi', 'dataformatter', 'dataprovider'],
+      serialize: ['jackson', 'objectmapper', 'pojo', 'deserialize']
     };
 
     function normalizeQA(item, idx) {
@@ -176,15 +245,19 @@
 
     function clearSearch() {
       document.getElementById('searchInput').value = '';
+      currentSub = 'All';
+      renderSubTree();
       render();
     }
 
     function switchMode(mode) {
       currentMode = mode;
       currentCat = 'All';
+      currentSub = 'All';
       document.getElementById('tabQA').classList.toggle('active', mode === 'qa');
       document.getElementById('tabCode').classList.toggle('active', mode === 'code');
       renderChips();
+      renderSubTree();
       render();
     }
 
@@ -197,7 +270,31 @@
 
     function selectCat(cat) {
       currentCat = cat;
+      currentSub = 'All';
       renderChips();
+      renderSubTree();
+      render();
+    }
+
+    function renderSubTree() {
+      const box = document.getElementById('subTreeContainer');
+      if (currentMode !== 'qa' || !SUB_TREE[currentCat]) {
+        box.classList.remove('show');
+        box.innerHTML = '';
+        return;
+      }
+      const subs = SUB_TREE[currentCat];
+      box.classList.add('show');
+      box.innerHTML = `<span class="tree-label">↳ ${currentCat}:</span>` +
+        `<button class="sub-chip ${currentSub === 'All' ? 'active' : ''}" onclick="selectSub('All')">All</button>` +
+        subs.map(s =>
+          `<button class="sub-chip ${currentSub === s.label ? 'active' : ''}" onclick="selectSub('${s.label}')">${s.label}</button>`
+        ).join('');
+    }
+
+    function selectSub(subLabel) {
+      currentSub = subLabel;
+      renderSubTree();
       render();
     }
 
@@ -215,27 +312,35 @@
 
     function render() {
       const qaList = (window.QA_DATA || []).map(normalizeQA);
-      const codeList = (window.CODE_DATA || []).map(normalizeCode);
-      const allItems = [...qaList, ...codeList];
+      const codeList = (window.CODE_DATA || []).map(normalizeCode);      const allItems = [...qaList, ...codeList];
       const doneCount = allItems.filter(x => completed[x.id]).length;
       document.getElementById('progressBadge').textContent = `${doneCount}/${allItems.length}`;
 
       const activeList = currentMode === 'qa' ? qaList : codeList;
       const rawQuery = document.getElementById('searchInput').value.trim().toLowerCase();
-      const stopWords = ['what', 'is', 'the', 'difference', 'between', 'how', 'do', 'you', 'in', 'your', 'project', 'explain', 'can', 'tell', 'me', 'about', 'a', 'an', 'of', 'to', 'and', 'for', 'with', 'why', 'when', 'which', 'are', 'we'];
+      const stopWords = ['what', 'is', 'the', 'difference', 'between', 'how', 'do', 'you', 'in', 'your', 'project', 'explain', 'can', 'tell', 'me', 'about', 'a', 'an', 'of', 'to', 'and', 'for', 'with', 'why', 'when', 'which', 'are', 'we', 'handle'];
       const baseWords = rawQuery.split(/\s+/).filter(w => w.length > 1 && !stopWords.includes(w));
 
       let expandedWords = [...baseWords];
       baseWords.forEach(w => { if (SYNONYMS[w]) expandedWords.push(...SYNONYMS[w]); });
 
+      const subObj = (SUB_TREE[currentCat] || []).find(s => s.label === currentSub);
+
       const scored = activeList.map(item => {
         const matchCat = currentCat === 'All' || item.cat.toLowerCase() === currentCat.toLowerCase();
         if (!matchCat) return { item, score: -1 };
-        if (!rawQuery) return { item, score: 1 };
 
         const qLow = item.q.toLowerCase();
         const aLow = item.a.toLowerCase();
         const cLow = item.cat.toLowerCase();
+
+        if (subObj) {
+          const matchSub = subObj.keys.some(k => qLow.includes(k) || aLow.includes(k));
+          if (!matchSub) return { item, score: -1 };
+        }
+
+        if (!rawQuery) return { item, score: 1 };
+
         let score = 0;
         if (qLow.includes(rawQuery)) score += 20;
         if (aLow.includes(rawQuery)) score += 10;
@@ -257,7 +362,7 @@
 
       container.innerHTML = scored.map(({ item }, i) => {
         const isDone = !!completed[item.id];
-        const autoOpen = (rawQuery.length > 0 && i < 3) ? 'open' : '';
+        const autoOpen = (rawQuery.length > 0 && i < 3) || (currentSub !== 'All') ? 'open' : '';
         return `
           <div class="card ${isDone ? 'done' : ''} ${autoOpen}" onclick="this.classList.toggle('open')">
             <div class="card-top">
@@ -277,7 +382,10 @@
     }
 
     renderChips();
+    renderSubTree();
     render();
   </script>
 </body>
 </html>
+
+
