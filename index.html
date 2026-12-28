@@ -308,7 +308,7 @@
       }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
     }
 
-    function toggleInterviewMode() {
+       function toggleInterviewMode() {
       const overlay = document.getElementById('copilotOverlay');
       const btn = document.getElementById('liveModeBtn');
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -323,7 +323,7 @@
       }
 
       if (!SpeechRec) {
-        alert("Live Interview Mode works on Chrome, Edge, and Safari iOS.");
+        alert("Speech recognition not supported in this browser. Use Chrome or Safari.");
         return;
       }
 
@@ -332,36 +332,52 @@
       btn.classList.add('active');
       btn.textContent = '🔴 LIVE ON';
 
-      liveRec = new SpeechRec();      liveRec.lang = 'en-US';
-      liveRec.continuous = true;
-      liveRec.interimResults = true;
+      function startLoop() {
+        if (!isLiveOn) return;
+        liveRec = new SpeechRec();
+        liveRec.lang = 'en-US';
+        liveRec.continuous = false;
+        liveRec.interimResults = true;
 
-      liveRec.onresult = (e) => {
-        let latest = '';
-        for (let i = e.resultIndex; i < e.results.length; i++) {
-          latest = e.results[i].transcript;
-        }
-        const cleaned = cleanSpeech(latest.trim());
-        if (cleaned.length < 3) return;
-        document.getElementById('cpHeard').textContent = 'Heard: "' + cleaned + '"';
+        liveRec.onstart = () => {
+          document.getElementById('cpStatus').textContent = '🔴 LISTENING... SPEAK NOW';
+        };
 
-        const allBank = [
-          ...(window.QA_DATA || []).map(normalizeQA),
-          ...(window.CODE_DATA || []).map(normalizeCode)
-        ];
-        const hits = scoreItems(allBank, cleaned);
-        if (hits.length > 0) {
-          overlayMatches = hits.map(h => h.item);
-          overlayIdx = 0;
-          showOverlayCard();
-        }
-      };
+        liveRec.onresult = (e) => {
+          let transcript = '';
+          for (let i = 0; i < e.results.length; i++) {
+            transcript += e.results[i][0].transcript;
+          }
+          const cleaned = cleanSpeech(transcript.trim());
+          if (!cleaned) return;
+          document.getElementById('cpHeard').textContent = 'Heard: "' + cleaned + '"';
 
-      liveRec.onend = () => {
-        if (isLiveOn) { try { liveRec.start(); } catch (e) {} }
-      };
+          const allBank = [
+            ...(window.QA_DATA || []).map(normalizeQA),
+            ...(window.CODE_DATA || []).map(normalizeCode)
+          ];
+          const hits = scoreItems(allBank, cleaned);
+          if (hits.length > 0) {
+            overlayMatches = hits.map(h => h.item);
+            overlayIdx = 0;
+            showOverlayCard();
+          }
+        };
 
-      try { liveRec.start(); } catch (e) {}
+        liveRec.onerror = (err) => {
+          if (err.error !== 'no-speech' && err.error !== 'aborted') {
+            document.getElementById('cpStatus').textContent = '⚠️ MIC ERROR: ' + err.error;
+          }
+        };
+
+        liveRec.onend = () => {
+          if (isLiveOn) { setTimeout(startLoop, 200); }
+        };
+
+        try { liveRec.start(); } catch (e) {}
+      }
+
+      startLoop();
     }
 
     function showOverlayCard() {
