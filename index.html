@@ -15,11 +15,37 @@
     .header {
       background: linear-gradient(135deg, #172554, #0f172a);
       border: 1px solid #f59e0b66; border-radius: 12px; padding: 12px 16px;
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;
     }
-    .header h1 { font-size: 1.05rem; color: var(--gold); }
-    .header p { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
-    .badge { background: #14532d; color: #4ade80; padding: 5px 12px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; }
+    .header h1 { font-size: 1.02rem; color: var(--gold); }
+    .header p { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .hdr-right { display: flex; align-items: center; gap: 8px; }
+    .live-toggle {
+      background: #7f1d1d; color: #fecaca; border: 1px solid #ef4444;
+      padding: 7px 12px; border-radius: 999px; font-weight: 700; font-size: 0.78rem; cursor: pointer;
+    }
+    .live-toggle.active { background: var(--red); color: #fff; box-shadow: 0 0 12px #ef444488; }
+    .badge { background: #14532d; color: #4ade80; padding: 5px 10px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; }
+
+    /* Parakeet-Style Sticky Live Interview Overlay */
+    .copilot-overlay {
+      display: none; position: sticky; top: 8px; z-index: 999;
+      background: rgba(15, 23, 42, 0.97); backdrop-filter: blur(10px);
+      border: 2px solid #3b82f6; border-radius: 14px; padding: 14px;
+      margin-bottom: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.65);
+    }
+    .copilot-overlay.show { display: block; }
+    .cp-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+    .cp-status { font-size: 0.78rem; color: #4ade80; font-weight: 700; }
+    .cp-actions { display: flex; gap: 6px; }
+    .cp-btn {
+      background: #1e293b; color: #e2e8f0; border: 1px solid #334155;
+      padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; cursor: pointer; font-weight: 600;
+    }
+    .cp-heard { font-size: 0.8rem; color: var(--gold); margin-bottom: 6px; font-style: italic; }
+    .cp-q { font-size: 0.95rem; font-weight: 700; color: #60a5fa; margin-bottom: 6px; }
+    .cp-a { font-size: 0.96rem; line-height: 1.55; color: #f8fafc; background: #131c31; padding: 10px; border-radius: 8px; border-left: 4px solid var(--green); }
+
     .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     .tab-btn {
       padding: 11px; border-radius: 10px; border: 1px solid var(--border);
@@ -31,7 +57,6 @@
       flex: 1; padding: 11px 14px; border-radius: 10px; border: 1px solid #334155;
       background: #0f172a; color: var(--text); font-size: 0.94rem; outline: none;
     }
-    .search-box:focus { border-color: #3b82f6; }
     .mic-btn {
       padding: 0 15px; border-radius: 10px; border: 1px solid #334155;
       background: #1e293b; color: #fff; font-size: 1.15rem; cursor: pointer;
@@ -85,9 +110,26 @@
   <div class="header">
     <div>
       <h1>⚡ VARA SDET 100+ PRO</h1>
-      <p>2-Level Topic Tree + Voice Interview Copilot</p>
+      <p>Parakeet-Style Live Copilot + 2-Level Tree</p>
     </div>
-    <div class="badge" id="progressBadge">0/0</div>
+    <div class="hdr-right">
+      <button class="live-toggle" id="liveModeBtn" onclick="toggleInterviewMode()">🎙️ INTERVIEW MODE</button>
+      <div class="badge" id="progressBadge">0/0</div>
+    </div>
+  </div>
+
+  <!-- Sticky Parakeet-Style Live Overlay -->
+  <div class="copilot-overlay" id="copilotOverlay">
+    <div class="cp-bar">
+      <span class="cp-status" id="cpStatus">🔴 LISTENING CONTINUOUSLY...</span>
+      <div class="cp-actions">
+        <button class="cp-btn" onclick="nextOverlayMatch()">Next Match ➔</button>
+        <button class="cp-btn" onclick="toggleInterviewMode()">✕ Close</button>
+      </div>
+    </div>
+    <div class="cp-heard" id="cpHeard">Speak or let interviewer ask a question...</div>
+    <div class="cp-q" id="cpQ">Ready for any Selenium, Playwright, Java, API, SQL, or CI/CD question</div>
+    <div class="cp-a" id="cpA">Your instant spoken answer will automatically appear right here in large readable text.</div>
   </div>
 
   <div class="tabs">
@@ -96,8 +138,8 @@
   </div>
 
   <div class="search-wrap">
-    <input type="text" id="searchInput" class="search-box" placeholder="🔍 Speak or type: failed tests, waits, postman, status codes..." oninput="render()" />
-    <button class="mic-btn" id="micBtn" onclick="startVoiceSearch()" title="Voice Search">🎙️</button>
+    <input type="text" id="searchInput" class="search-box" placeholder="🔍 Speak or type any keyword..." oninput="render()" />
+    <button class="mic-btn" id="micBtn" onclick="startVoiceSearch()" title="One-Shot Mic">🎙️</button>
     <button class="clear-btn" onclick="clearSearch()" title="Clear">✕</button>
   </div>
 
@@ -113,6 +155,7 @@
   <script src="qa_core_java_testng.js"></script>
   <script src="qa_playwright_bdd.js"></script>
   <script src="qa_api_sql_cicd.js"></script>
+  <script src="qa_extra_topics.js"></script>
   <script src="qa_selenium.js"></script>
   <script src="qa_java_bdd.js"></script>
   <script src="qa_pw_api_sql.js"></script>
@@ -124,12 +167,17 @@
     let currentSub = 'All';
     let completed = JSON.parse(localStorage.getItem('vara_sdet_done') || '{}');
 
-    const QA_CATS = ['All', 'Hybrid Framework', 'Selenium', 'Core Java', 'TestNG', 'Cucumber', 'Playwright', 'TypeScript', 'API', 'SQL', 'CI/CD & Git'];
+    let liveRec = null;
+    let isLiveOn = false;
+    let overlayMatches = [];
+    let overlayIdx = 0;
+
+    const QA_CATS = ['All', 'Hybrid Framework', 'Selenium', 'Core Java', 'TestNG', 'Cucumber', 'Playwright', 'TypeScript', 'API', 'SQL', 'CI/CD & Git', 'Mobile & Appium', 'Agile & QA Process'];
     const CODE_CATS = ['All', 'List & Set', 'HashMap', 'Loops & Strings'];
 
     const SUB_TREE = {
       'Hybrid Framework': [
-        { label: 'Architecture', keys: ['start', 'act', 'check', 'save', 'architecture', 'src/main'] },
+        { label: 'Architecture', keys: ['start', 'act', 'check', 'save', 'architecture', 'src/main', 'hybrid'] },
         { label: 'Failed Tests', keys: ['retry', 'iretryanalyzer', 'iannotationtransformer', 'failed', 'screenshot', 'triage'] },
         { label: 'Parallel & ThreadLocal', keys: ['threadlocal', 'parallel', 'static'] },
         { label: 'Ad Popups & Cart', keys: ['vignette', 'ad', 'host-resolver', 'idempotent', 'cart', 'eager'] },
@@ -162,7 +210,7 @@
       'Playwright': [
         { label: 'Architecture & Waits', keys: ['architecture', 'websocket', 'actionability', 'auto-waiting', 'assertion', 'web-first'] },
         { label: 'Locators & Tables', keys: ['getbyrole', 'locator', 'filter', 'table', 'iframe', 'shadow'] },
-        { label: 'Auth (storageState)', keys: ['storagestate', 'sso', 'login', 'browsercontext'] },
+        { label: 'Auth (storageState)', keys: ['storagestate', 'sso', 'login', 'browsercontext', 'token'] },
         { label: 'API Mocking & Request', keys: ['route', 'fulfill', 'mock', 'request'] },
         { label: 'Trace, Tabs & Files', keys: ['trace', 'fixture', 'tab', 'dialog', 'upload', 'download', 'config'] }
       ],
@@ -171,9 +219,9 @@
         { label: 'Async / Await & POM', keys: ['await', 'promise', 'readonly', 'private'] }
       ],
       'API': [
-        { label: 'RestAssured Core', keys: ['requestspecification', 'queryparam', 'pathparam', 'chain', 'multipart', 'ssl'] },
+        { label: 'RestAssured Core', keys: ['requestspecification', 'queryparam', 'pathparam', 'chain', 'multipart', 'ssl', 'time'] },
         { label: 'Serialization & Schema', keys: ['jackson', 'objectmapper', 'pojo', 'serialize', 'schema', 'jsonpath'] },
-        { label: 'Status Codes & Methods', keys: ['400', '401', '403', '404', '500', 'put', 'patch', 'post'] },
+        { label: 'Status Codes & Auth', keys: ['400', '401', '403', '404', '500', 'put', 'patch', 'post', 'bearer', 'oauth'] },
         { label: 'Postman', keys: ['postman', 'pm.test', 'precedence', 'environment'] }
       ],
       'SQL': [
@@ -183,8 +231,16 @@
       ],
       'CI/CD & Git': [
         { label: 'Docker & Containers', keys: ['docker', 'shm-size', 'root', 'standalone-chrome', 'headless'] },
-        { label: 'GitHub Actions & Maven', keys: ['github actions', 'always()', 'cache', 'maven', 'artifact'] },
+        { label: 'GitHub Actions, Jenkins & Maven', keys: ['github actions', 'always()', 'cache', 'maven', 'jenkins', 'trustanchors'] },
         { label: 'Git Commands', keys: ['git', 'merge', 'conflict', 'fetch', 'pull', 'rebase', 'stash', 'cherry-pick'] }
+      ],
+      'Mobile & Appium': [
+        { label: 'Capabilities & Emulator', keys: ['capabilities', 'emulator', 'simulator', 'appium', 'uiautomator2'] },
+        { label: 'Gestures & WebView', keys: ['webview', 'scroll', 'swipe', 'context', 'inspector'] }
+      ],
+      'Agile & QA Process': [
+        { label: 'Bug Life Cycle & Severity', keys: ['defect', 'jira', 'severity', 'priority', 'life cycle'] },
+        { label: 'Smoke, Sanity & Regression', keys: ['smoke', 'sanity', 'regression', 'dod', 'shift-left', 'metrics'] }
       ]
     };
 
@@ -196,7 +252,9 @@
       wait: ['explicit', 'implicit', 'fluent', 'auto-waiting', 'timeout', 'eager'],
       popup: ['alert', 'vignette', 'overlay', 'intercepted', 'window'],
       excel: ['poi', 'dataformatter', 'dataprovider'],
-      serialize: ['jackson', 'objectmapper', 'pojo', 'deserialize']
+      serialize: ['jackson', 'objectmapper', 'pojo', 'deserialize'],
+      bug: ['defect', 'jira', 'severity', 'priority'],
+      mobile: ['appium', 'emulator', 'android', 'webview']
     };
 
     function normalizeQA(item, idx) {
@@ -219,6 +277,106 @@
       };
     }
 
+    function cleanSpeech(text) {
+      return text.replace(/play rate|play right/gi, 'playwright')
+                 .replace(/test ng/gi, 'testng')
+                 .replace(/rest assured/gi, 'restassured')
+                 .replace(/thread local/gi, 'threadlocal')
+                 .replace(/storage state/gi, 'storagestate')
+                 .replace(/app ium|opium/gi, 'appium');
+    }
+
+    function scoreItems(list, rawQuery) {
+      const stopWords = ['what', 'is', 'the', 'difference', 'between', 'how', 'do', 'you', 'in', 'your', 'project', 'explain', 'can', 'tell', 'me', 'about', 'a', 'an', 'of', 'to', 'and', 'for', 'with', 'why', 'when', 'which', 'are', 'we', 'handle', 'please', 'give'];
+      const baseWords = rawQuery.toLowerCase().split(/\s+/).filter(w => w.length > 1 && !stopWords.includes(w));
+      let expanded = [...baseWords];
+      baseWords.forEach(w => { if (SYNONYMS[w]) expanded.push(...SYNONYMS[w]); });
+
+      return list.map(item => {
+        const qLow = item.q.toLowerCase();
+        const aLow = item.a.toLowerCase();
+        const cLow = item.cat.toLowerCase();
+        let score = 0;
+        if (qLow.includes(rawQuery.toLowerCase())) score += 20;
+        if (aLow.includes(rawQuery.toLowerCase())) score += 10;
+        expanded.forEach(kw => {
+          if (qLow.includes(kw)) score += 5;
+          if (cLow.includes(kw)) score += 3;
+          if (aLow.includes(kw)) score += 2;
+        });
+        return { item, score };
+      }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+    }
+
+    function toggleInterviewMode() {
+      const overlay = document.getElementById('copilotOverlay');
+      const btn = document.getElementById('liveModeBtn');
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      if (isLiveOn) {
+        isLiveOn = false;
+        if (liveRec) { try { liveRec.stop(); } catch (e) {} }
+        overlay.classList.remove('show');
+        btn.classList.remove('active');
+        btn.textContent = '🎙️ INTERVIEW MODE';
+        return;
+      }
+
+      if (!SpeechRec) {
+        alert("Live Interview Mode works on Chrome, Edge, and Safari iOS.");
+        return;
+      }
+
+      isLiveOn = true;
+      overlay.classList.add('show');
+      btn.classList.add('active');
+      btn.textContent = '🔴 LIVE ON';
+
+      liveRec = new SpeechRec();      liveRec.lang = 'en-US';
+      liveRec.continuous = true;
+      liveRec.interimResults = true;
+
+      liveRec.onresult = (e) => {
+        let latest = '';
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          latest = e.results[i].transcript;
+        }
+        const cleaned = cleanSpeech(latest.trim());
+        if (cleaned.length < 3) return;
+        document.getElementById('cpHeard').textContent = 'Heard: "' + cleaned + '"';
+
+        const allBank = [
+          ...(window.QA_DATA || []).map(normalizeQA),
+          ...(window.CODE_DATA || []).map(normalizeCode)
+        ];
+        const hits = scoreItems(allBank, cleaned);
+        if (hits.length > 0) {
+          overlayMatches = hits.map(h => h.item);
+          overlayIdx = 0;
+          showOverlayCard();
+        }
+      };
+
+      liveRec.onend = () => {
+        if (isLiveOn) { try { liveRec.start(); } catch (e) {} }
+      };
+
+      try { liveRec.start(); } catch (e) {}
+    }
+
+    function showOverlayCard() {
+      if (!overlayMatches.length) return;
+      const item = overlayMatches[overlayIdx];
+      document.getElementById('cpQ').textContent = `[${item.cat}] ${item.q} (${overlayIdx + 1}/${overlayMatches.length})`;
+      document.getElementById('cpA').innerHTML = escapeHtml(item.a) + (item.code ? `<pre>${escapeHtml(item.code)}</pre>` : '');
+    }
+
+    function nextOverlayMatch() {
+      if (!overlayMatches.length) return;
+      overlayIdx = (overlayIdx + 1) % overlayMatches.length;
+      showOverlayCard();
+    }
+
     function startVoiceSearch() {
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRec) { alert("Voice search works on Chrome, Edge, and Safari iOS."); return; }
@@ -229,13 +387,7 @@
       rec.start();
 
       rec.onresult = (e) => {
-        let spoken = e.results[0][0].transcript
-          .replace(/play rate|play right/gi, 'playwright')
-          .replace(/test ng/gi, 'testng')
-          .replace(/rest assured/gi, 'restassured')
-          .replace(/thread local/gi, 'threadlocal')
-          .replace(/storage state/gi, 'storagestate');
-        document.getElementById('searchInput').value = spoken;
+        document.getElementById('searchInput').value = cleanSpeech(e.results[0][0].transcript);
         btn.classList.remove('listening');
         render();
       };
@@ -312,47 +464,26 @@
 
     function render() {
       const qaList = (window.QA_DATA || []).map(normalizeQA);
-      const codeList = (window.CODE_DATA || []).map(normalizeCode);      const allItems = [...qaList, ...codeList];
+      const codeList = (window.CODE_DATA || []).map(normalizeCode);
+      const allItems = [...qaList, ...codeList];
       const doneCount = allItems.filter(x => completed[x.id]).length;
       document.getElementById('progressBadge').textContent = `${doneCount}/${allItems.length}`;
 
       const activeList = currentMode === 'qa' ? qaList : codeList;
       const rawQuery = document.getElementById('searchInput').value.trim().toLowerCase();
-      const stopWords = ['what', 'is', 'the', 'difference', 'between', 'how', 'do', 'you', 'in', 'your', 'project', 'explain', 'can', 'tell', 'me', 'about', 'a', 'an', 'of', 'to', 'and', 'for', 'with', 'why', 'when', 'which', 'are', 'we', 'handle'];
-      const baseWords = rawQuery.split(/\s+/).filter(w => w.length > 1 && !stopWords.includes(w));
-
-      let expandedWords = [...baseWords];
-      baseWords.forEach(w => { if (SYNONYMS[w]) expandedWords.push(...SYNONYMS[w]); });
-
       const subObj = (SUB_TREE[currentCat] || []).find(s => s.label === currentSub);
 
-      const scored = activeList.map(item => {
+      let filtered = activeList.filter(item => {
         const matchCat = currentCat === 'All' || item.cat.toLowerCase() === currentCat.toLowerCase();
-        if (!matchCat) return { item, score: -1 };
-
-        const qLow = item.q.toLowerCase();
-        const aLow = item.a.toLowerCase();
-        const cLow = item.cat.toLowerCase();
-
+        if (!matchCat) return false;
         if (subObj) {
-          const matchSub = subObj.keys.some(k => qLow.includes(k) || aLow.includes(k));
-          if (!matchSub) return { item, score: -1 };
+          const hay = (item.q + ' ' + item.a).toLowerCase();
+          return subObj.keys.some(k => hay.includes(k));
         }
+        return true;
+      });
 
-        if (!rawQuery) return { item, score: 1 };
-
-        let score = 0;
-        if (qLow.includes(rawQuery)) score += 20;
-        if (aLow.includes(rawQuery)) score += 10;
-        expandedWords.forEach(kw => {
-          if (qLow.includes(kw)) score += 5;
-          if (cLow.includes(kw)) score += 3;
-          if (aLow.includes(kw)) score += 2;
-        });
-        return { item, score };
-      }).filter(x => x.score > 0);
-
-      if (rawQuery) scored.sort((a, b) => b.score - a.score);
+      let scored = rawQuery ? scoreItems(filtered, rawQuery) : filtered.map(item => ({ item, score: 1 }));
 
       const container = document.getElementById('listContainer');
       if (scored.length === 0) {
