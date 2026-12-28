@@ -32,123 +32,123 @@ window.QA_DATA.push(
     a: `Ad-heavy e-commerce pages hung on third-party analytics scripts under NORMAL load strategy. Switching to PageLoadStrategy.EAGER lets Selenium proceed at DOMContentLoaded, paired with ExplicitWait (titleContains / visibilityOf) so assertions never race ahead of late-rendering headers.`
   },
   {
-    id: "selenium_1",
+    id: "hf_6",
+    category: "Hybrid Framework",
+    q: "How did you resolve the EdgeDriver CDN DNS failure (msedgedriver.azureedge.net) in Selenium 4?",
+    a: `When Microsoft's EdgeDriver CDN was unreachable, Selenium Manager threw NoSuchDriverException (error 11001). We upgraded Selenium to 4.41.0, defaulted our config to ChromeDriver with ChromeOptions, and configured fallback driver options so CI pipelines never stall on external CDN outages.`
+  },
+  {
+    id: "hf_7",
+    category: "Hybrid Framework",
+    q: "How did you organize src/main/java vs src/test/java in Ecommerce_Hybrid_Framework?",
+    a: `We placed reusable core engine classes inside src/main/java (BaseClass, Page Objects, API POJOs/Clients, Excel/DB/Extent utilities, Retry listeners) and execution artifacts inside src/test/java and src/test/resources (Cucumber feature files, Step Definitions, Hooks, TestRunner, testng.xml, config.properties).`
+  },
+  {
+    id: "hf_8",
+    category: "Hybrid Framework",
+    q: "How did you eliminate SLF4J StaticLoggerBinder warnings and configure structured logging?",
+    a: `We added log4j-core, log4j-api, and log4j-slf4j2-impl in pom.xml with a log4j2.xml config routing timestamped thread logs to both Console and logs/automation.log (append=false per run) for quick CI failure debugging.`
+  },
+  {
+    id: "hf_9",
+    category: "Hybrid Framework",
+    q: "How do you leverage GitHub Copilot and Claude AI responsibly in your daily test automation?",
+    a: `We use GitHub Copilot in IntelliJ and VS Code to speed up Page Object boilerplate and POJO creation, and Claude AI to generate negative and boundary edge-case scenarios from user stories—while always reviewing, debugging, and validating every generated locator and assertion before committing.`
+  },
+  {
+    id: "hf_10",
+    category: "Hybrid Framework",
+    q: "How do you keep sensitive credentials and PII out of Git in your automation framework?",
+    a: `We externalize URLs and test accounts into config.properties and GitHub Secrets (read via System.getenv in CI), exclude sensitive files in .gitignore, and use masked synthetic test data compliant with GDPR.`
+  },
+  {
+    id: "sel_1",
     category: "Selenium",
     q: "Difference between @FindBy, @FindBys, and @FindAll in PageFactory?",
     a: `@FindBy locates an element using a single locator for stable buttons. @FindBys enforces an AND condition where every locator in the block must match (e.g., tagName='input' AND xpath), whereas @FindAll acts as an OR condition where any one matching locator works as a backup.`
   },
   {
-    id: "selenium_2",
+    id: "sel_2",
     category: "Selenium",
     q: "When does StaleElementReferenceException happen and how do you fix it?",
     a: `It occurs when the DOM refreshes after an AJAX reload or navigation and Selenium's old element reference expires. We fix it by re-locating the element freshly or wrapping the interaction in ExplicitWait.`
   },
   {
-    id: "selenium_3",
+    id: "sel_3",
     category: "Selenium",
     q: "How do you handle ElementClickInterceptedException when a banner or footer covers a button?",
     a: `We wait for any overlay spinner to become invisible using ExpectedConditions.invisibilityOfElementLocated, then scroll the element to the center of the viewport via JavascriptExecutor scrollIntoView({block: 'center'}) before clicking.`
   },
   {
-    id: "selenium_4",
+    id: "sel_4",
     category: "Selenium",
     q: "Difference between Implicit Wait, Explicit Wait, and Fluent Wait?",
     a: `Implicit Wait sets a global polling timeout for findElement calls. Explicit Wait (WebDriverWait) waits for a specific condition like elementToBeClickable on one element, while Fluent Wait lets us customize polling frequency and ignore exceptions like StaleElementReferenceException.`
   },
   {
-    id: "testng_1",
-    category: "TestNG",
-    q: "How do you re-run failed tests manually and automatically in TestNG?",
-    a: `Manually, we execute testng-failed.xml generated inside test-output. Automatically, we register a listener implementing IAnnotationTransformer in testng.xml, which attaches our IRetryAnalyzer class to every @Test method at runtime to retry flaky failures.`
+    id: "sel_5",
+    category: "Selenium",
+    q: "Why is mixing Implicit Wait and Explicit Wait dangerous in Selenium?",
+    a: `Implicit Wait runs at the remote driver level while Explicit Wait polls from the client side, causing unpredictable wait escalation when combined. In our framework, we rely primarily on Explicit WebDriverWait with PageLoadStrategy.EAGER.`
   },
   {
-    id: "testng_2",
-    category: "TestNG",
-    q: "Difference between Hard Assert and Soft Assert in TestNG?",
-    a: `Hard Assert stops test execution immediately on the first failure—we use it for critical blockers like Login. Soft Assert collects all mismatches during execution and reports them together at the end when we call softAssert.assertAll().`
+    id: "sel_6",
+    category: "Selenium",
+    q: "How do you automate elements inside a Shadow DOM in Selenium 4?",
+    a: `Standard XPath cannot pierce Shadow DOM boundaries. In Selenium 4, we locate the shadow host element, call host.getShadowRoot() to get a SearchContext, and locate inner elements using CSS selectors.`
   },
   {
-    id: "testng_3",
-    category: "TestNG",
-    q: "How do you pass bulk test data from Excel into a TestNG test?",
-    a: `We read .xlsx sheets using Apache POI's DataFormatter (which safely formats numeric and date cells without IllegalStateException) and return a 2D Object[][] array to a TestNG @DataProvider method.`
+    id: "sel_7",
+    category: "Selenium",
+    q: "Why do standard XPaths fail on SVG icons and how do you write reliable SVG locators?",
+    a: `SVG elements use the XML namespace rather than HTML, so //svg fails. We use //*[local-name()='svg'] or //*[name()='svg'] combined with child paths like //*[local-name()='path' and @id='icon'].`
   },
   {
-    id: "cucumber_1",
-    category: "Cucumber",
-    q: "Difference between Scenario, Scenario Outline, and Background in Cucumber?",
-    a: `Scenario runs once with fixed steps, whereas Scenario Outline runs once per row in the Examples table. Background holds common business steps in the .feature file (like navigating to the login page) that run before every scenario.`
+    id: "sel_8",
+    category: "Selenium",
+    q: "How do you verify file downloads in headless Chrome where no OS Save dialog appears?",
+    a: `We set download.default_directory and download.prompt_for_download=false in ChromeOptions prefs, then poll the target folder with FluentWait until the file appears without a .crdownload extension.`
   },
   {
-    id: "cucumber_2",
-    category: "Cucumber",
-    q: "Difference between Cucumber Hooks (@Before/@After) and Background?",
-    a: `Hooks handle technical setup and teardown in Java—like launching Chrome in @Before and attaching failure screenshots in @After. Background contains client-readable business steps written in Gherkin inside the .feature file.`
+    id: "sel_9",
+    category: "Selenium",
+    q: "How do you upload files in Selenium when <input type='file'> is hidden (display:none)?",
+    a: `We never use Robot or AutoIT in CI containers. Instead, we unhide the input briefly via JavascriptExecutor (arguments[0].style.display='block') if needed and pass the absolute file path directly using sendKeys().`
   },
   {
-    id: "cucumber_3",
-    category: "Cucumber",
-    q: "How do you avoid launching a browser when running @API scenarios in Cucumber?",
-    a: `We use Tagged Hooks like @Before("@UI") and @After("@UI") so Cucumber only initializes WebDriver for UI scenarios and executes @API tagged scenarios in milliseconds without opening a browser.`
+    id: "sel_10",
+    category: "Selenium",
+    q: "How do you handle browser Basic Auth popups in Selenium 4?",
+    a: `Browser auth prompts aren't HTML alerts so switchTo().alert() fails. In Selenium 4, we cast driver to HasAuthentication and call ((HasAuthentication) driver).register(UsernameAndPassword.of('user', 'pass')) before navigating.`
   },
   {
-    id: "pw_1",
-    category: "Playwright",
-    q: "Why did you migrate legacy Selenium regression suites to Playwright with TypeScript?",
-    a: `In our Yorkshire Water project, Selenium scripts suffered from synchronization flakiness and driver binary management. Playwright gave us built-in auto-waiting, faster WebSocket execution, and native Trace Viewer debugging, cutting execution time and flakiness.`
+    id: "sel_11",
+    category: "Selenium",
+    q: "How do you handle dynamic web tables with pagination when searching for a specific order ID?",
+    a: `We loop through pages while the Next button is enabled, check the current page's rows using dynamic XPath //tr[td[text()='ORD-101']], extract the sibling status cell or click the row action link, and break once found.`
   },
   {
-    id: "pw_2",
-    category: "Playwright",
-    q: "How do you skip repetitive UI logins in Playwright using storageState?",
-    a: `We log in once during a global setup project, save cookies and localStorage via page.context().storageState({ path: 'auth.json' }), and configure storageState: 'auth.json' in playwright.config.ts so all parallel tests start authenticated.`
+    id: "sel_12",
+    category: "Selenium",
+    q: "How do you handle custom React/Bootstrap div dropdowns that do not use <select> tags?",
+    a: `The Select class throws UnexpectedTagNameException on non-select tags. For custom dropdowns, we click the trigger container, wait for option list visibility, and click the matching item using normalize-space() XPath.`
   },
   {
-    id: "pw_3",
-    category: "Playwright",
-    q: "How do you filter rows in dynamic web tables in Playwright?",
-    a: `Instead of fragile row-index loops, we locate table rows with page.locator('table tr') and chain .filter({ hasText: 'Unique ID' }) to target the exact row and click its action button.`
+    id: "sel_13",
+    category: "Selenium",
+    q: "How do you switch between nested iframes and the main document?",
+    a: `We switch to the parent frame first, then to the child frame. Calling driver.switchTo().parentFrame() moves one level up to the parent frame, whereas driver.switchTo().defaultContent() jumps all the way back to the main page.`
   },
   {
-    id: "pw_4",
-    category: "Playwright",
-    q: "How do you mock backend 500 server errors in Playwright?",
-    a: `We intercept network requests using page.route() and call route.fulfill({ status: 500, body: JSON.stringify({ error: 'Down' }) }) to verify how the UI handles server outages without touching the staging backend.`
+    id: "sel_14",
+    category: "Selenium",
+    q: "Why do headless Chrome tests fail on responsive layouts even after calling window().maximize()?",
+    a: `In Linux Docker containers without a display server, maximize() can default to 800x600, collapsing desktop menus into mobile hamburger icons. We pass --window-size=1920,1080 in ChromeOptions to force desktop layout.`
   },
   {
-    id: "api_1",
-    category: "API",
-    q: "Why do you use RequestSpecification and Jackson ObjectMapper in RestAssured?",
-    a: `RequestSpecification centralizes base URI, headers, and Bearer tokens across tests. Jackson ObjectMapper converts Java POJOs into JSON payloads (Serialization) and JSON responses back into POJOs (Deserialization) so we avoid fragile hardcoded JSON strings.`
-  },
-  {
-    id: "api_2",
-    category: "API",
-    q: "Difference between queryParam, pathParam, and formParam in RestAssured?",
-    a: `pathParam identifies a specific resource inside the URL path like /users/{id}. queryParam filters results after ? like /products?search=top, while formParam sends URL-encoded form key-value pairs.`
-  },
-  {
-    id: "sql_1",
-    category: "SQL",
-    q: "How do you validate backend database records after UI or API actions?",
-    a: `After creating an order or meter reading, we connect via Java JDBC using a parameterized PreparedStatement (SELECT / INNER JOIN) to verify the status and totals in the relational database match our UI/API output.`
-  },
-  {
-    id: "sql_2",
-    category: "SQL",
-    q: "Difference between INNER JOIN and LEFT JOIN when validating test data?",
-    a: `INNER JOIN returns only rows where matching keys exist in both tables (e.g., users who placed orders). LEFT JOIN returns all rows from the left table even when no matching row exists in the right table, showing NULL for unmatched columns.`
-  },
-  {
-    id: "cicd_1",
-    category: "CI/CD & Git",
-    q: "What real issues did you fix when running Selenium inside Docker on GitHub Actions?",
-    a: `Tests passed locally but failed in selenium/standalone-chrome due to root folder permissions and container shared-memory limits. We fixed it by passing --user root --shm-size=2g, running Chrome with --headless=new and --window-size=1920,1080, and uploading HTML reports with if: always().`
-  },
-  {
-    id: "cicd_2",
-    category: "CI/CD & Git",
-    q: "How do you resolve a Git merge conflict when two engineers edit the same Page Object?",
-    a: `We run git pull, inspect the conflict markers alongside the teammate to keep both valid locators/methods, remove the conflict markers, run a quick smoke verification, and push cleanly.`
+    id: "sel_15",
+    category: "Selenium",
+    q: "How do you intercept network requests or simulate offline mode in Selenium 4?",    a: `Using Chrome DevTools Protocol (CDP) via ((HasDevTools) driver).getDevTools(), we create a session and send Network.emulateNetworkConditions or Emulation.setGeolocationOverride commands directly to Chromium.`
   }
 );
+
